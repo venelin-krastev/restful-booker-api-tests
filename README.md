@@ -1,5 +1,7 @@
 # Restful Booker API Tests
 
+> **This is v1 of this project.** It focuses on full QA methodology — test plan, bug reports, SQL verification, ISTQB documentation, and Postman manual testing alongside the automated suite. The architecture was later refactored in [RestfulBookerTests](https://github.com/venelin-krastev/RestfulBookerTests), which introduces `BaseApiTest` abstraction, separated test fixtures, and 32 tests with performance and parameterized scenarios.
+
 Automated API test suite for [restful-booker.herokuapp.com](https://restful-booker.herokuapp.com) — a hotel booking API built for QA practice.
 
 **Base URL:** `https://restful-booker.herokuapp.com`
@@ -115,8 +117,26 @@ A Postman collection mirrors the automated tests for quick manual verification:
 
 Import the collection into Postman and set the base URL to `https://restful-booker.herokuapp.com`.
 
+## Project Evolution
+
+This repository represents the first iteration — built with full QA methodology documentation as a companion to the code:
+
+| What this repo has | What the next iteration added |
+|---|---|
+| Test plan, bug reports, ISTQB cheatsheet | `BaseApiTest` abstract base class |
+| SQL verification queries | Separated test fixtures per endpoint |
+| Postman manual verification | 32 tests with `[TestCase]` parameterization |
+| Regex workaround for `bookingid: Infinity` | Stopwatch-based performance assertions |
+| 5 formal bug reports with severity/priority | `SchemaValidationTests` with `JTokenType` |
+
+➡️ **Continued in [RestfulBookerTests](https://github.com/venelin-krastev/RestfulBookerTests)**
+
 ## Run Tests
 
 ```bash
 dotnet test
 ```
+
+## Author
+
+Venelin Krastev — Junior QA Automation Engineer, Sofia
